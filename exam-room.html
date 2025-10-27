@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng thi - Hệ thống luyện thi ĐGNL</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/exam-room.css">
+    <!-- MathJax Configuration -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    svg: {
+      fontCache: 'global'
+    },
+    startup: {
+      typeset: false // Tắt typeset tự động, chúng ta sẽ gọi thủ công
+    }
+  };
+</script>
+<script type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+</script>
+<!-- MathJax Utilities -->
+<script src="js/math-utils.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Luyện thi ĐGNL</h1>
+            </div>
+            <div class="exam-header-info">
+                <div class="timer">
+                    <span id="timer">00:00</span>
+                </div>
+                <button class="btn-secondary" id="exitBtn">Thoát</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="exam-room">
+                <div class="question-section">
+                    <div class="question-header">
+                        <h2 id="questionTitle">Câu hỏi 1</h2>
+                        <div class="question-meta">
+                            <span id="questionDomain">Toán học</span>
+                            <span id="questionLevel">Nhận biết</span>
+                        </div>
+                    </div>
+                    <div class="question-content" id="questionContent">
+                        <!-- Nội dung câu hỏi sẽ được tải ở đây -->
+                    </div>
+                    <div class="answer-section" id="answerSection">
+                        <!-- Các lựa chọn câu trả lời sẽ được tải ở đây -->
+                    </div>
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" id="prevBtn">Câu trước</button>
+                        <button class="btn-secondary" id="nextBtn">Câu tiếp theo</button>
+                        <button class="btn-primary" id="submitBtn" style="display:none;">Nộp bài</button>
+                    </div>
+                </div>
+                <div class="sidebar">
+                    <div class="question-navigation">
+                        <h3>Danh sách câu hỏi</h3>
+                        <div id="questionList" class="question-list">
+                            <!-- Danh sách câu hỏi sẽ được tải ở đây -->
+                        </div>
+                    </div>
+                    <div class="exam-info">
+                        <h3>Thông tin đề thi</h3>
+                        <p id="examName">Đề thi mẫu</p>
+                        <p id="examSubject">Môn: Toán học</p>
+                        <p id="examDuration">Thời gian: 15 phút</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal xác nhận nộp bài -->
+    <div id="submitModal" class="modal">
+        <div class="modal-content">
+            <h3>Xác nhận nộp bài</h3>
+            <p>Bạn có chắc chắn muốn nộp bài không?</p>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelSubmit">Hủy</button>
+                <button class="btn-primary" id="confirmSubmit">Nộp bài</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal cảnh báo hết thời gian -->
+    <div id="timeoutModal" class="modal">
+        <div class="modal-content">
+            <h3>Hết thời gian</h3>
+            <p>Thời gian làm bài đã kết thúc. Hệ thống sẽ tự động nộp bài.</p>
+            <div class="modal-actions">
+                <button class="btn-primary" id="timeoutOk">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/exam.js"></script>
+    <script>
+        // Kiểm tra đăng nhập
+        const currentUser = checkAuth();
+        
+        // Lấy ID đề thi từ URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const examId = parseInt(urlParams.get('id'));
+        
+        if (!examId) {
+            alert('Không tìm thấy đề thi');
+            window.location.href = 'exam-list.html';
+        }
+        
+        // Khởi tạo bài thi
+        initializeExam(examId);
+    </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ - Hệ thống luyện thi ĐGNL</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Luyện thi Đánh Giá Năng Lực</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Trang chủ</a></li>
+                    <li><a href="#" id="examLink">Đề thi</a></li>
+                    <li><a href="history.html">Lịch sử làm bài</a></li>
+                    <li><a href="#" id="adminLink" style="display:none;">Quản lí đề thi</a></li>
+                    <li><a href="#" id="logoutBtn">Đăng xuất</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h2>Luyện thi Đánh Giá Năng Lực</h2>
+                <p>Hệ thống ôn luyện với sự hỗ trợ từ AI</p>
+            </section>
+
+            <section class="exam-types">
+                <h3>Chọn kỳ thi</h3>
+                <div class="exam-cards">
+                    <div class="exam-card" data-exam-type="vact">
+                        <div class="exam-logo">
+                            <img src="images/vact-logo.png" alt="V-ACT Logo">
+                        </div>
+                        <h4>V-ACT</h4>
+                        <p>Đại học Quốc gia TP.HCM</p>
+                        <p class="exam-desc">Bài thi đánh giá năng lực với 4 phần: Ngôn ngữ, Toán học, Tư duy logic và Suy luận khoa học</p>
+                        <button class="btn-primary">Luyện tập ngay</button>
+                    </div>
+                    <div class="exam-card" data-exam-type="vsat">
+                        <div class="exam-logo">
+                            <img src="images/vsat-logo.png" alt="VSAT Logo">
+                        </div>
+                        <h4>VSAT</h4>
+                        <p>Đại học Cần Thơ</p>
+                        <p class="exam-desc">Bài thi đánh giá tư duy với 8 môn: Toán, Văn, Anh, các môn Khoa học tự nhiên và Khoa học xã hội</p>
+                        <button class="btn-primary">Luyện tập ngay</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="stats">
+                <h3>Thống kê</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number" id="visitCount">0</span>
+                        <span class="stat-label">Lượt truy cập</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="userCount">0</span>
+                        <span class="stat-label">Học sinh</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="examCount">0</span>
+                        <span class="stat-label">Đề thi ôn luyện</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Nguồn kiến thức</h4>
+                    <p>Tổng hợp từ đề thi minh họa và thực tế các năm</p>
+                </div>
+                <div class="footer-section">
+                    <h4>AI tích hợp để hỗ trợ</h4>
+                    <p>AI Studio của Google - Phân tích và đề xuất lộ trình học tập thông minh</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Creators</h4>
+                    <p>ThienKim and MinhThuy from 12A1 - THPT Thạnh An</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Đánh giá</h4>
+                    <a href="#" class="feedback-link">Mọi ý kiến, đánh giá click tại đây...</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Kiểm tra đăng nhập
+        const currentUser = checkAuth();
+        
+        // Hiển thị thông tin người dùng và điều hướng
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        
+        if (currentUser.isAdmin) {
+            document.getElementById('adminLink').style.display = 'block';
+            document.getElementById('adminLink').addEventListener('click', function() {
+                window.location.href = 'admin.html';
+            });
+        }
+        
+        // Xử lý chọn kỳ thi
+        document.querySelectorAll('.exam-card button').forEach(button => {
+            button.addEventListener('click', function() {
+                const examType = this.closest('.exam-card').dataset.examType;
+                window.location.href = `exam-list.html?type=${examType}`;
+            });
+        });
+        
+        // Hiển thị thống kê
+        document.getElementById('visitCount').textContent = getVisitCount();
+        document.getElementById('userCount').textContent = StorageManager.getItem('users').length;
+        document.getElementById('examCount').textContent = StorageManager.getItem('exams').length;
+        
+        // Tăng lượt truy cập
+        incrementVisitCount();
+    </script>
+</body>
+</html>

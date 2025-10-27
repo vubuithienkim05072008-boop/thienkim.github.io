@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lịch sử làm bài - Hệ thống luyện thi ĐGNL</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/history.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Luyện thi ĐGNL</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="exam-list.html">Đề thi</a></li>
+                    <li><a href="history.html" class="active">Lịch sử làm bài</a></li>
+                    <li><a href="#" id="adminLink" style="display:none;">Quản trị</a></li>
+                    <li><a href="#" id="logoutBtn">Đăng xuất</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h2>Lịch sử làm bài</h2>
+                <p>Xem lại tất cả bài thi bạn đã thực hiện</p>
+            </div>
+
+            <div class="history-filters">
+                <select id="examTypeFilter">
+                    <option value="">Tất cả kỳ thi</option>
+                    <option value="vact">V-ACT</option>
+                    <option value="vsat">VSAT</option>
+                </select>
+                <select id="timeFilter">
+                    <option value="">Tất cả thời gian</option>
+                    <option value="week">Tuần này</option>
+                    <option value="month">Tháng này</option>
+                    <option value="year">Năm nay</option>
+                </select>
+            </div>
+
+            <div class="history-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="totalExams">0</span>
+                        <span class="stat-label">Tổng số bài</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="averageScore">0</span>
+                        <span class="stat-label">Điểm trung bình</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-info">
+                        <span class="stat-number" id="bestScore">0</span>
+                        <span class="stat-label">Điểm cao nhất</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <!-- Danh sách lịch sử sẽ được tải ở đây -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/history.js"></script>
+    <script>
+        // Kiểm tra đăng nhập
+        const currentUser = checkAuth();
+        
+        // Hiển thị điều hướng admin nếu là admin
+        if (currentUser.isAdmin) {
+            document.getElementById('adminLink').style.display = 'block';
+            document.getElementById('adminLink').addEventListener('click', function() {
+                window.location.href = 'admin.html';
+            });
+        }
+        
+        // Xử lý đăng xuất
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+        
+        // Tải lịch sử
+        loadHistory();
+    </script>
+</body>
+</html>

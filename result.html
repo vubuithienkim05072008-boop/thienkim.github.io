@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết quả - Hệ thống luyện thi ĐGNL</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/result.css">
+    <!-- MathJax Configuration -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    },
+    options: {
+      skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+      renderActions: {
+        addMenu: [0, '', '']
+      }
+    },
+    svg: {
+      fontCache: 'global'
+    },
+    startup: {
+      typeset: false // Tắt typeset tự động, chúng ta sẽ gọi thủ công
+    }
+  };
+</script>
+<script type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+</script>
+<!-- MathJax Utilities -->
+<script src="js/math-utils.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Luyện thi ĐGNL</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Trang chủ</a></li>
+                    <li><a href="exam-list.html">Đề thi</a></li>
+                    <li><a href="history.html">Lịch sử làm bài</a></li>
+                    <li><a href="#" id="adminLink" style="display:none;">Quản trị</a></li>
+                    <li><a href="#" id="logoutBtn">Đăng xuất</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <button class="btn-secondary" id="backBtn">← Quay lại danh sách đề thi</button>
+                <h2>Kết quả bài làm</h2>
+            </div>
+
+            <div class="result-container">
+                <div class="score-section">
+                    <div class="score-card">
+                        <h3>Điểm số</h3>
+                        <div class="score-circle">
+                            <span id="scoreValue">0</span>
+                        </div>
+                        <p id="scoreComment">Nhận xét</p>
+                    </div>
+                </div>
+
+                <div class="analysis-section">
+                    <h3>Phân tích kết quả</h3>
+                    <div class="ai-analysis" id="aiAnalysis">
+                        <!-- Phân tích AI sẽ được tải ở đây -->
+                    </div>
+                </div>
+
+                <div class="detailed-results">
+                    <h3>Chi tiết bài làm</h3>
+                    <div id="questionResults">
+                        <!-- Kết quả chi tiết từng câu sẽ được tải ở đây -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ai-analysis.js"></script>
+    <script>
+        // Kiểm tra đăng nhập
+    const currentUser = checkAuth();
+    
+    // Hiển thị điều hướng admin nếu là admin
+    if (currentUser && currentUser.isAdmin) {
+        document.getElementById('adminLink').style.display = 'block';
+        document.getElementById('adminLink').addEventListener('click', function() {
+            window.location.href = 'admin.html';
+        });
+    }
+    
+    // Xử lý đăng xuất
+    document.getElementById('logoutBtn').addEventListener('click', logout);
+    
+    // KIỂM TRA HÀM displayQuestionDetails CÓ TỒN TẠI KHÔNG
+        function checkFunctions() {
+            const requiredFunctions = [
+                'displayResult',
+                'displayQuestionDetails', 
+                'calculateDomainStats',
+                'generateFallbackAnalysis',
+                'displayAIAnalysis',
+                'retryAIAnalysis',
+                'useBasicAnalysis',
+                'toggleExplanation'
+            ];
+            
+            let allFunctionsExist = true;
+            
+            requiredFunctions.forEach(funcName => {
+                if (typeof window[funcName] !== 'function') {
+                    console.error(`❌ Hàm ${funcName} không tồn tại`);
+                    allFunctionsExist = false;
+                } else {
+                    console.log(`✅ Hàm ${funcName} đã sẵn sàng`);
+                }
+            });
+            
+            return allFunctionsExist;
+        }
+        
+        // HIỂN THỊ KẾT QUẢ SAU KHI ĐẢM BẢO MỌI THỨ SẴN SÀNG
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("✅ DOM đã tải xong");
+            console.log("🔍 Kiểm tra các hàm cần thiết...");
+            
+            if (checkFunctions()) {
+                console.log("🎉 Tất cả hàm đã sẵn sàng, bắt đầu hiển thị kết quả...");
+                // Thêm timeout nhỏ để đảm bảo mọi thứ đã load
+                setTimeout(() => {
+                    try {
+                        displayResult();
+                    } catch (error) {
+                        console.error('❌ Lỗi khi gọi displayResult:', error);
+                        showErrorPage();
+                    }
+                }, 100);
+            } else {
+                console.error("❌ Thiếu một số hàm cần thiết");
+                showErrorPage();
+            }
+        });
+        
+        // Fallback nếu có lỗi
+        function showErrorPage() {
+            document.getElementById('aiAnalysis').innerHTML = `
+                <div class="error-analysis">
+                    <h4>⚠️ Lỗi hệ thống</h4>
+                    <p>Không thể tải kết quả. Vui lòng thử lại sau.</p>
+                    <button class="btn-primary" onclick="window.location.href='exam-list.html'">
+                        Quay lại danh sách đề thi
+                    </button>
+                </div>
+            `;
+        }
+        
+        // Fallback: thử lại sau 2 giây nếu có lỗi
+        window.addEventListener('error', function(e) {
+            console.error('Lỗi toàn cục:', e.error);
+            if (e.error && e.error.message && e.error.message.includes('displayQuestionDetails')) {
+                console.log('🔄 Phát hiện lỗi displayQuestionDetails, thử reload...');
+                setTimeout(() => {
+                    if (typeof displayResult === 'function') {
+                        displayResult();
+                    }
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>

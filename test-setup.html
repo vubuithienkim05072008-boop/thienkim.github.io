@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Test Setup</title>
+    <style>
+        .test-result { padding: 10px; margin: 5px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Kiểm tra hệ thống</h1>
+    
+    <div id="testResults">
+        <div id="test1" class="test-result">🔍 Kiểm tra JavaScript...</div>
+        <div id="test2" class="test-result">🔍 Kiểm tra localStorage...</div>
+        <div id="test3" class="test-result">🔍 Kiểm tra CSS...</div>
+        <div id="test4" class="test-result">🔍 Kiểm tra đường dẫn...</div>
+    </div>
+
+    <script>
+        // Test 1: JavaScript
+        try {
+            document.getElementById('test1').className += ' success';
+            document.getElementById('test1').innerHTML = '✅ JavaScript hoạt động';
+        } catch (e) {
+            document.getElementById('test1').className += ' error';
+            document.getElementById('test1').innerHTML = '❌ JavaScript lỗi: ' + e.message;
+        }
+
+        // Test 2: localStorage
+        try {
+            localStorage.setItem('test', 'value');
+            localStorage.removeItem('test');
+            document.getElementById('test2').className += ' success';
+            document.getElementById('test2').innerHTML = '✅ localStorage hoạt động';
+        } catch (e) {
+            document.getElementById('test2').className += ' error';
+            document.getElementById('test2').innerHTML = '❌ localStorage lỗi: ' + e.message;
+        }
+
+        // Test 3: CSS
+        setTimeout(() => {
+            const computedStyle = window.getComputedStyle(document.body);
+            if (computedStyle.display !== '') {
+                document.getElementById('test3').className += ' success';
+                document.getElementById('test3').innerHTML = '✅ CSS hoạt động';
+            } else {
+                document.getElementById('test3').className += ' error';
+                document.getElementById('test3').innerHTML = '❌ CSS không load';
+            }
+        }, 100);
+
+        // Test 4: Đường dẫn
+        fetch('/js/utils.js')
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('test4').className += ' success';
+                    document.getElementById('test4').innerHTML = '✅ Đường dẫn /js/ hoạt động';
+                } else {
+                    document.getElementById('test4').className += ' error';
+                    document.getElementById('test4').innerHTML = '❌ Không tìm thấy /js/utils.js';
+                }
+            })
+            .catch(error => {
+                document.getElementById('test4').className += ' error';
+                document.getElementById('test4').innerHTML = '❌ Lỗi fetch: ' + error.message;
+            });
+    </script>
+</body>
+</html>
